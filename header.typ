@@ -17,18 +17,26 @@
 }
 
 #let problem-counter = counter("problem")
+#let show-problem-comments = state("show-problem-comments", true)
 #let problem-label = context strong(
   str(problem-counter.get().first()) + ".",
 )
+#let problem-comment(comment) = context {
+  if show-problem-comments.get() and comment != none {
+    linebreak()
+    strong[(rem: #comment)]
+  }
+}
 
-#let problem(body, resolved: none) = {
+#let problem(body, resolved: none, comment: none) = {
+  assert(comment == none or type(comment) == content, message: "problem comment must be content")
   block(width: 100%, below: 8pt)[
     #set par(first-line-indent: 0em)
     #if resolved == none {
-      [#problem-label #body]
+      [#problem-label #body#problem-comment(comment)]
     } else {
       set text(fill: luma(128))
-      [#problem-label #text(fill: black, weight: "bold")[#resolved] #body]
+      [#problem-label #text(fill: black, weight: "bold")[#resolved] #body #problem-comment(comment)]
     }
   ]
   problem-counter.step()
