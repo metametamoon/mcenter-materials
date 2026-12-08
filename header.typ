@@ -55,3 +55,7 @@
 
 #let kratno = math.class("relation", math.dots.v)
 #let nekratno = math.class("relation", math.cancel(math.dots.v))
+
+#let todo(body) = {
+  strong(text(rgb(255, 0, 0), [TODO #body]))
+}
