@@ -18,25 +18,47 @@
 
 #let problem-counter = counter("problem")
 #let show-problem-comments = state("show-problem-comments", true)
+#let problem-display-style = state("problem-display-style", "tabular")
 #let problem-label = context strong(
   str(problem-counter.get().first()) + ".",
 )
-#let problem-comment(comment) = context {
-  if show-problem-comments.get() and comment != none {
-    linebreak()
-    strong[(rem: #comment)]
+
+#let problem-tabular(statement, comment) = {
+  context if show-problem-comments.get() {
+    grid(
+      columns: (2fr, 1fr),
+      stroke: 1pt + luma(128),
+      inset: 10pt,
+      statement,
+      if comment != none { strong[(rem: #comment)] } else { [] },
+    )
+  } else {
+    statement
+  }
+}
+
+#let problem-regular(statement, comment) = {
+  context if show-problem-comments.get() and comment != none {
+    [#statement #linebreak() #strong[(rem: #comment)]]
+  } else {
+    statement
   }
 }
 
 #let problem(body, resolved: none, comment: none) = {
   assert(comment == none or type(comment) == content, message: "problem comment must be content")
+  let statement = if resolved == none {
+    [#problem-label #body]
+  } else {
+    set text(fill: luma(128))
+    [#problem-label #text(fill: black, weight: "bold")[#resolved] #body]
+  }
   block(width: 100%, below: 8pt)[
     #set par(first-line-indent: 0em)
-    #if resolved == none {
-      [#problem-label #body#problem-comment(comment)]
+    #context if problem-display-style.get() == "tabular" {
+      problem-tabular(statement, comment)
     } else {
-      set text(fill: luma(128))
-      [#problem-label #text(fill: black, weight: "bold")[#resolved] #body #problem-comment(comment)]
+      problem-regular(statement, comment)
     }
   ]
   problem-counter.step()
