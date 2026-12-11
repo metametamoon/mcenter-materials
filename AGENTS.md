@@ -1,3 +1,7 @@
+# Newline rules
+
+Use semantic newlines.
+
 # Latex generation
 
 When asked to generate latex, unless otherwise specified, create a file that does not include any imports, definitions, etc --- i.e. only problem statements (assume that the header will be included separately).

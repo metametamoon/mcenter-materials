@@ -17,6 +17,8 @@
 }
 
 #let problem-counter = counter("problem")
+#problem-counter.update(1)
+
 #let show-problem-comments = state("show-problem-comments", true)
 #let problem-display-style = state("problem-display-style", "tabular")
 #let problem-label = context strong(
