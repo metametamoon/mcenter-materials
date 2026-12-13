@@ -8,3 +8,4 @@ When asked to generate latex, unless otherwise specified, create a file that doe
 In latex, use `a \nekratno b` command to say "a is not divisible by b". 
 If there are some comments to the problem (via an explicit parameter or via a plain typst comment), include them as comments in the resulted tex.
 By default, create file as a neighbor in filesystem of the base typst file.
+By default, name it `<theme>-yyyy-mm-dd.tex`.
